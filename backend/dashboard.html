@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐾 Animal Rescue Network - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+        }
+
+        .btn-secondary {
+            background: #10b981;
+        }
+
+        .btn-secondary:hover {
+            background: #059669;
+        }
+
+        .api-links {
+            background: #1f2937;
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .api-links h3 {
+            color: #f9fafb;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .api-link {
+            background: #374151;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .api-link a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .api-link a:hover {
+            color: #93c5fd;
+        }
+
+        .stats-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .demo-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f0f9ff;
+            border-radius: 15px;
+            border: 2px solid #0ea5e9;
+        }
+
+        .demo-form {
+            margin: 20px 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        #response {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐾 Animal Rescue Network</h1>
+            <div class="status">API v2.0 Running</div>
+            <p style="margin-top: 15px; color: #64748b;">Complete platform connecting animal feeders, doctors, NGOs, donors, and caretakers</p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>🚨 Emergency Alert System</h3>
+                <p>Report animals in distress with photo & GPS location. Get immediate help from nearby rescuers.</p>
+                <button class="btn" onclick="loadStats()">View Active Alerts</button>
+            </div>
+
+            <div class="feature-card">
+                <h3>🚑 Uber-like Acceptance</h3>
+                <p>Nearby rescuers accept alerts instantly with real-time notifications and ETA tracking.</p>
+                <button class="btn" onclick="testAlertAcceptance()">Test Alert System</button>
+            </div>
+
+            <div class="feature-card">
+                <h3>👥 Multi-Role System</h3>
+                <p>Reporter, Rescuer, Doctor, NGO, Donor - each role has specialized features and permissions.</p>
+                <button class="btn" onclick="showUserTypes()">Explore Roles</button>
+            </div>
+
+            <div class="feature-card">
+                <h3>💬 Real-time Communication</h3>
+                <p>WebSocket-powered chat between reporters and rescuers for coordinated rescue efforts.</p>
+                <button class="btn btn-secondary" onclick="testWebSocket()">Test Chat</button>
+            </div>
+
+            <div class="feature-card">
+                <h3>📍 Geolocation Support</h3>
+                <p>Find alerts and rescuers nearby with radius-based filtering and distance calculations.</p>
+                <button class="btn btn-secondary" onclick="testGeolocation()">Test Location</button>
+            </div>
+
+            <div class="feature-card">
+                <h3>💰 Payment Integration</h3>
+                <p>Integrated donation system with Stripe (international) and Razorpay (India) support.</p>
+                <button class="btn btn-secondary" onclick="testDonations()">Test Donations</button>
+            </div>
+        </div>
+
+        <div class="stats-display" id="statsDisplay">
+            <h3 style="text-align: center; margin-bottom: 20px;">📊 Platform Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h4 id="totalUsers">--</h4>
+                    <p>Total Users</p>
+                </div>
+                <div class="stat-item">
+                    <h4 id="totalAlerts">--</h4>
+                    <p>Total Alerts</p>
+                </div>
+                <div class="stat-item">
+                    <h4 id="successRate">--%</h4>
+                    <p>Success Rate</p>
+                </div>
+                <div class="stat-item">
+                    <h4 id="activeRescuers">--</h4>
+                    <p>Active Rescuers</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn" onclick="loadStats()">Refresh Stats</button>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>🧪 Test Your API</h3>
+            <p>Try creating an alert or registering a user to see your API in action!</p>
+
+            <div class="demo-form">
+                <h4>Create Emergency Alert</h4>
+                <div class="form-group">
+                    <label>Reporter Name</label>
+                    <input type="text" id="reporterName" value="John Doe" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Animal Type</label>
+                    <select id="animalType">
+                        <option value="dog">Dog</option>
+                        <option value="cat">Cat</option>
+                        <option value="cow">Cow</option>
+                        <option value="bird">Bird</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Condition</label>
+                    <input type="text" id="condition" value="Injured" placeholder="Animal's condition">
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="location" value="Central Park, NYC" placeholder="Location">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="description" placeholder="Describe the situation">Dog hit by car, bleeding from leg, needs immediate medical attention</textarea>
+                </div>
+                <button class="btn" onclick="createAlert()">🚨 Create Alert</button>
+                <button class="btn btn-secondary" onclick="registerUser()">👤 Register User</button>
+            </div>
+
+            <div id="response"></div>
+        </div>
+
+        <div class="api-links">
+            <h3>🔗 API Endpoints</h3>
+            <div class="links-grid">
+                <div class="api-link">
+                    <strong>Interactive Docs</strong><br>
+                    <a href="/docs" target="_blank">/docs</a>
+                </div>
+                <div class="api-link">
+                    <strong>Health Check</strong><br>
+                    <a href="/health" target="_blank">/health</a>
+                </div>
+                <div class="api-link">
+                    <strong>All Alerts</strong><br>
+                    <a href="/alerts" target="_blank">/alerts</a>
+                </div>
+                <div class="api-link">
+                    <strong>Statistics</strong><br>
+                    <a href="/stats" target="_blank">/stats</a>
+                </div>
+                <div class="api-link">
+                    <strong>Users</strong><br>
+                    <a href="/users" target="_blank">/users</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-detect the API base URL
+        const API_BASE = window.location.protocol + '//' + window.location.host;
+
+        // Load stats on page load
+        window.onload = function() {
+            loadStats();
+        };
+
+        async function makeRequest(endpoint, options = {}) {
+            try {
+                const response = await fetch(API_BASE + endpoint, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    },
+                    ...options
+                });
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                return { error: error.message };
+            }
+        }
+
+        async function loadStats() {
+            document.getElementById('response').textContent = 'Loading platform statistics...';
+
+            const stats = await makeRequest('/stats');
+
+            if (stats.success && stats.data) {
+                document.getElementById('totalUsers').textContent = stats.data.total_users || 0;
+                document.getElementById('totalAlerts').textContent = stats.data.total_alerts || 0;
+                document.getElementById('successRate').textContent = (stats.data.success_rate || 0) + '%';
+                document.getElementById('activeRescuers').textContent = stats.data.rescuers || 0;
+
+                document.getElementById('response').textContent = JSON.stringify(stats, null, 2);
+            } else {
+                document.getElementById('response').textContent = 'Error loading stats: ' + JSON.stringify(stats, null, 2);
+            }
+        }
+
+        async function createAlert() {
+            const alertData = {
+                reporter_name: document.getElementById('reporterName').value,
+                animal_type: document.getElementById('animalType').value,
+                condition: document.getElementById('condition').value,
+                location: document.getElementById('location').value,
+                latitude: 40.7829 + (Math.random() - 0.5) * 0.01, // Random NYC area
+                longitude: -73.9654 + (Math.random() - 0.5) * 0.01,
+                description: document.getElementById('description').value || 'Emergency animal rescue needed'
+            };
+
+            document.getElementById('response').textContent = 'Creating alert...';
+
+            const result = await makeRequest('/alerts', {
+                method: 'POST',
+                body: JSON.stringify(alertData)
+            });
+
+            document.getElementById('response').textContent = JSON.stringify(result, null, 2);
+
+            if (result.success) {
+                loadStats(); // Refresh stats
+            }
+        }
+
+        async function registerUser() {
+            const userData = {
+                name: document.getElementById('reporterName').value || 'Test User',
+                email: 'test@example.com',
+                phone: '+1234567890',
+                role: 'rescuer',
+                location: document.getElementById('location').value || 'NYC'
+            };
+
+            document.getElementById('response').textContent = 'Registering user...';
+
+            const result = await makeRequest('/users', {
+                method: 'POST',
+                body: JSON.stringify(userData)
+            });
+
+            document.getElementById('response').textContent = JSON.stringify(result, null, 2);
+
+            if (result.success) {
+                loadStats(); // Refresh stats
+            }
+        }
+
+        function testAlertAcceptance() {
+            document.getElementById('response').textContent = 'Alert Acceptance Feature:\n\n1. Rescuers receive real-time notifications\n2. They can accept alerts with one click\n3. Reporter gets immediate notification\n4. GPS tracking shows rescuer location\n5. Built-in chat for coordination\n\nTry the /docs endpoint to test the PUT /alerts/{id}/accept endpoint!';
+        }
+
+        function showUserTypes() {
+            document.getElementById('response').textContent = 'User Roles in Animal Rescue Network:\n\n🚨 REPORTER - Report animals in distress\n🚑 RESCUER - Respond to emergency alerts\n👨‍⚕️ DOCTOR - Provide medical treatment\n🏢 NGO - Coordinate large-scale operations\n💰 DONOR - Support rescue efforts financially\n\nEach role has specialized features and permissions!';
+        }
+
+        function testWebSocket() {
+            document.getElementById('response').textContent = 'WebSocket Features:\n\n📱 Real-time chat between users\n🔔 Instant alert notifications\n📍 Live location updates\n👥 Multi-user conversations\n📊 Live statistics updates\n\nConnect to: ws://' + window.location.host + '/ws/{user_id}';
+        }
+
+        function testGeolocation() {
+            document.getElementById('response').textContent = 'Geolocation Features:\n\n📍 Find alerts within specified radius\n🗺️ Calculate distances between users\n📱 GPS coordinate validation\n🎯 Location-based alert filtering\n\nExample: GET /alerts?lat=40.7829&lon=-73.9654&radius_km=5';
+        }
+
+        function testDonations() {
+            document.getElementById('response').textContent = 'Payment Integration:\n\n💳 Stripe (International payments)\n💰 Razorpay (India payments)\n🔒 Secure payment processing\n📧 Automatic receipts\n💝 Alert-specific donations\n\nTest endpoint: POST /donations/create';
+        }
+    </script>
+</body>
+</html>
+
